@@ -885,6 +885,51 @@ check(
   "nivo.md technical case study exists with architecture and live production details"
 );
 
+// 28. SEO/GEO P2: Services Answer-First (40-60 words), visible FAQ, and FAQPage JSON-LD
+const servicesDataP2 = read("data", "services.ts");
+const answerFirstMatches = [...servicesDataP2.matchAll(/answerFirst:\s*\n?\s*"([^"]+)"/g)].map((m) => m[1]);
+const allAnswerFirstValid =
+  answerFirstMatches.length === 4 &&
+  answerFirstMatches.every((text) => {
+    const words = text.trim().split(/\s+/).length;
+    return words >= 40 && words <= 60;
+  });
+check(
+  allAnswerFirstValid,
+  `services.ts defines answerFirst (40-60 words) for all 4 services (found ${answerFirstMatches.length})`
+);
+check(
+  (servicesDataP2.match(/faqs:\s*\[/g) || []).length === 4,
+  "services.ts defines faqs array for all 4 services"
+);
+check(
+  slugPage.includes('"@type": "FAQPage"') &&
+    slugPage.includes("service.answerFirst") &&
+    slugPage.includes("service.faqs"),
+  "servicios/[slug].astro renders Answer-First, visible FAQ, and FAQPage JSON-LD"
+);
+
+// 29. SEO/GEO P2: factus-dependency.md technical DIAN/UBL table & internal link
+const factusStudyCase = read("content", "study-case", "factus-dependency.md");
+check(
+  factusStudyCase.includes("XML/UBL") &&
+    factusStudyCase.includes("DIAN") &&
+    factusStudyCase.includes("/servicios/desarrollo-backend/"),
+  "factus-dependency.md includes XML/UBL DIAN technical table and link to /servicios/desarrollo-backend/"
+);
+
+// 30. SEO/GEO P2: Blog interlinking to services and /study-case/nivo/
+const mvpBlog = read("content", "blog", "arquitectura-mvp.mdx");
+const springBlog = read("content", "blog", "spring-boot-seguridad.mdx");
+check(
+  mvpBlog.includes("/study-case/nivo/") && mvpBlog.includes("/servicios/"),
+  "arquitectura-mvp.mdx includes internal links to /study-case/nivo/ and /servicios/"
+);
+check(
+  springBlog.includes("/study-case/nivo/") && springBlog.includes("/servicios/desarrollo-backend/"),
+  "spring-boot-seguridad.mdx includes internal links to /study-case/nivo/ and /servicios/desarrollo-backend/"
+);
+
 console.log("\n--------------------------");
 if (failed === 0) {
   console.log(`All ${passed} smoke tests passed.`);

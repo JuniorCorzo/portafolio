@@ -49,7 +49,7 @@ src/
 └── shared/            # Tipos utilitarios comunes, sin lógica de negocio
 ```
 
-La regla de oro es simple: **ningún módulo puede tocar la base de datos de otro módulo directamente**. Toda interacción entre módulos pasa por interfaces o eventos en memoria. Si sigues esta disciplina, extraer un módulo a un servicio independiente el día de mañana es un paso mecánico, no una reescritura desde cero.
+La regla de oro es simple: **ningún módulo puede tocar la base de datos de otro módulo directamente**. Toda interacción entre módulos pasa por interfaces o eventos en memoria. Si sigues esta disciplina, extraer un módulo a un servicio independiente el día de mañana es un paso mecánico, no una reescritura desde cero. Puedes ver esta filosofía aplicada en producción en el caso de estudio de [Nivo, plataforma SaaS multi-tenant con Clean Architecture](/study-case/nivo/).
 
 ## Cuándo sí tiene sentido evaluar Serverless
 
@@ -89,4 +89,4 @@ Hay cosas que son baratísimas de hacer al principio y carísimas de arreglar ta
 2. **Correlation IDs en cada petición**: asigna un identificador único a cada request entrante y propágalo en los logs. Aunque tengas un solo servidor, saber qué logs pertenecen a qué usuario cuando ocurre un error te ahorra horas de frustración.
 3. **Migraciones de base de datos automatizadas**: herramientas como Flyway o Prisma Migrations controladas en el repositorio. Jamás toques esquemas de producción a mano.
 
-Empieza simple, valida con clientes reales y deja que las verdaderas restricciones de escala guíen la evolución de tu arquitectura, no las modas del momento.
+Empieza simple, valida con clientes reales y deja que las verdaderas restricciones de escala guíen la evolución de tu arquitectura, no las modas del momento. Si estás por lanzar un producto o necesitas destrabar decisiones técnicas, revisa mi servicio de [consultoría de software y arquitectura](/servicios/consultorias/) o de [desarrollo full stack en Colombia](/servicios/desarrollo-full-stack/).

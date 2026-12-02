@@ -96,6 +96,19 @@ graph TB
 - **Tareas Asíncronas**: `TasksManagerService` con thread pools optimizados para procesamiento concurrente
 - **DTOs Inmutables**: Records Java para estructuras de datos seguras y eficientes
 
+### Flujo Técnico XML/UBL, Tiempos y Manejo de Errores DIAN
+
+<div class="table-wrapper">
+
+| Etapa del Flujo | Tiempo Típico | Errores DIAN / API Frecuentes | Estrategia en FactusDependency |
+| :--- | :--- | :--- | :--- |
+| **1. Autenticación OAuth 2.0** | 150–300 ms | `401 Unauthorized` por token expirado | `RefreshTokenTask` programado + `AuthInterceptor` |
+| **2. Serialización Payload → XML/UBL 2.1** | < 5 ms | Inconsistencia de tipos, NIT o rangos de numeración | `record` Java inmutables + validación de contexto previa |
+| **3. Firma Digital, CUFE y Emisión** | 1.2–3.5 s | `422` por reglas DIAN o `429 Too Many Requests` | Ejecución asíncrona en `TasksManagerService` + mapeo de errores |
+| **4. Validación DIAN y Descarga PDF/XML** | 200–450 ms | Timeout de red o respuesta Base64 parcial | `OkHttpClient` con timeouts dedicados y persistencia dual a disco/DTO |
+
+</div>
+
 ---
 
 ## Características/Componentes Clave ⚡
@@ -273,6 +286,8 @@ Este caso de estudio evidencia capacidad para:
 - Crear código mantenible y bien documentado
 
 El valor diferencial reside en la combinación de robustez técnica con simplicidad de uso, haciendo que la facturación electrónica colombiana sea accesible para cualquier desarrollador Java sin sacrificar funcionalidad o cumplimiento normativo.
+
+¿Necesitas integrar facturación electrónica DIAN, OAuth o APIs de alto rendimiento en tu empresa? Conoce mi servicio de [desarrollo backend y APIs en Colombia](/servicios/desarrollo-backend/).
 
 ---
 

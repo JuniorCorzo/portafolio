@@ -1,12 +1,12 @@
 {
   "arquitectura-mvp": {
     "minutes": 5,
-    "words": 1005,
-    "hash": "68f93cb9be00c4a19910613b4cfb37f27c22531d90baba78597f7806599120ec"
+    "words": 1052,
+    "hash": "33d8a4886e4b45c16e2f31ac7fe435e0304572356430327e318550ba0ba796ef"
   },
   "spring-boot-seguridad": {
     "minutes": 4,
-    "words": 995,
-    "hash": "13ce96b0b3a6990134047da3fa166b97c9a64dd3043de784685875ee01380781"
+    "words": 1033,
+    "hash": "cdd74b7d53977e96d2b8a7cac777bc20b5b46c78db83d62a1254854270ad3afd"
   }
 }
